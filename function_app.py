@@ -1,6 +1,7 @@
 import os
 import azure.functions as func
-from copilot import CopilotClient, PermissionHandler
+from copilot import CopilotClient
+from copilot.session import PermissionHandler
 
 app = func.FunctionApp()
 client = CopilotClient()
@@ -40,7 +41,7 @@ async def ask(req: func.HttpRequest) -> func.HttpResponse:
 
     session = await client.create_session(_session_config())
 
-    reply = await session.send_and_wait({"prompt": prompt})
+    reply = await session.send_and_wait(prompt)
     response_text = reply.data.content if reply else "No response"
 
     await session.destroy()
