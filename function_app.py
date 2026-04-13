@@ -39,7 +39,7 @@ async def ask(req: func.HttpRequest) -> func.HttpResponse:
     """HTTP trigger that sends a message to the Copilot SDK agent."""
     prompt = req.get_body().decode("utf-8") or "What are the laws?"
 
-    session = await client.create_session(_session_config())
+    session = await client.create_session(**_session_config())
 
     reply = await session.send_and_wait(prompt)
     response_text = reply.data.content if reply else "No response"
